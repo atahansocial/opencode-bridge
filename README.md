@@ -12,19 +12,9 @@
 
 **An open-source Agent Skill (`SKILL.md`) and portable CLI wrapper that bridges Antigravity, Claude Code, Gemini CLI, Codex, and Cursor to your local [OpenCode CLI](https://opencode.ai) (`opencode run`).**
 
-[Why opencode-bridge](#quota-cost-vs-speed) · [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Wrapper Script](#wrapper-script)
+[Features](#features) · [Prerequisites](#prerequisites) · [Installation](#installation) · [Usage](#usage) · [Wrapper Script](#wrapper-script)
 
 </div>
-
----
-
-## Quota Cost vs. Speed
-
-Offloading routine coding, unit tests, boilerplate, and code reviews to OpenCode free (`opencode/deepseek-v4.1-flash-free`, etc.) and Go models leaves your primary agent focused on architecture and `git diff` verification—delivering **~10x task capacity** and **4–5 hours of continuous coding** per 5-hour quota window.
-
-<p align="center">
-  <img src="assets/opencode-bridge-comparison.png" alt="Quota Cost vs Speed Comparison" width="100%" />
-</p>
 
 ---
 
@@ -128,8 +118,7 @@ opencode-bridge/
 ├── CONTRIBUTING.md              # Contribution guidelines & local verification steps
 ├── LICENSE                      # MIT License
 ├── assets/
-│   ├── banner.png               # Hero banner for README & social previews
-│   └── opencode-bridge-comparison.png # Cost vs. speed comparison table
+│   └── banner.png               # 2:1 comparison banner for README & social previews
 ├── .github/workflows/ci.yml     # Shell syntax & SKILL.md frontmatter checks
 └── scripts/
     └── opencode-bridge.sh       # Portable OpenCode CLI wrapper & free-model fallback
