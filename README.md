@@ -24,7 +24,8 @@
   - Automatically detects `opencode` via `$OPENCODE_BIN`, `PATH`, `~/.opencode/bin/opencode`, `/Applications/OpenCode.app/Contents/Resources/opencode-cli`, Homebrew, or `/usr/local/bin/opencode`.
 - **Smart Free Model Routing & Fallback**
   - Dynamically discovers available free models via `opencode models | grep -i free` to help conserve primary agent quota on routine coding, boilerplate, tests, code review, or summarization.
-  - Includes automatic retry/fallback across available free models when a provider returns rate-limit or quota errors (`--fallback-free`).
+  - Includes automatic retry/fallback across available free models when a provider returns rate-limit or quota errors (`--fallback`, alias `--fallback-free`).
+  - Optionally tries your own preferred models first, such as an OpenCode Go plan, before free models (see [Preferred Models](#preferred-models)).
 - **Accurate OpenCode v2.4+ CLI Semantics**
   - Uses current-directory execution (`cd <repo> && opencode run ...`), `--server <url>`, `--standalone`, `--worktree`, `--continue`, `--session`, `--fork`, `--format json`, and explicit `--auto` safety boundaries.
 - **Safe Collaborative Handoffs**
@@ -105,6 +106,22 @@ Once installed, invoke `/opencode-bridge` in Antigravity or ask your primary age
 
 # Allow autonomous edits in an isolated git worktree
 ./scripts/opencode-bridge.sh --dir /path/to/repo --worktree --auto "Refactor logger.ts"
+```
+
+### Preferred Models
+
+If you have a paid plan such as OpenCode Go, list its models in `~/.config/opencode-bridge/models` (one per line, `#` for comments). `--fallback` tries them in order before any free model:
+
+```text
+# ~/.config/opencode-bridge/models
+opencode-go/deepseek-v4.1-flash-fast
+opencode-go/deepseek-v4.1-flash
+```
+
+You can also set `OPENCODE_BRIDGE_MODELS="opencode-go/deepseek-v4.1-flash-fast,opencode-go/deepseek-v4.1-flash"`, which overrides the file. Models that `opencode models` does not list are skipped with a warning. Check the chain with:
+
+```bash
+./scripts/opencode-bridge.sh --models
 ```
 
 ---

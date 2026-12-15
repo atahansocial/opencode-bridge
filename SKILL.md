@@ -42,7 +42,8 @@ fi
     2. `opencode/mimo-v2.6-flash-free`
     3. `opencode/hy4-flash-free`
     4. `opencode/nemotron-3.5-lightning-free`
-- **Automatic Fallback:** If a selected free model returns a rate-limit, quota, capacity, or provider error, automatically retry with the next available free model from `"$OPENCODE" models | grep -i free` (or use `scripts/opencode-bridge.sh --fallback-free`).
+- **Preferred (paid plan) models first:** The user may list models from a paid plan such as OpenCode Go in `${XDG_CONFIG_HOME:-~/.config}/opencode-bridge/models` (one per line) or in `$OPENCODE_BRIDGE_MODELS` (comma or space separated). When either is set, use those models first, in the listed order, and fall back to free models only after they fail. Run `scripts/opencode-bridge.sh --models` to see the resulting chain.
+- **Automatic Fallback:** If a selected model returns a rate-limit, quota, capacity, or provider error, automatically retry with the next model in the chain: preferred models, then free models from `"$OPENCODE" models | grep -i free`. `scripts/opencode-bridge.sh --fallback` does this for you (`--fallback-free` is an alias).
 - **Quota Note:** Most host agents cannot programmatically read their own remaining quota percentage, so quota-based switching happens when requested by the user or when offloading heavy/repetitive subtasks proactively.
 
 ---
