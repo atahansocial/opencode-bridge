@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check bash syntax
+        run: bash -n scripts/opencode-bridge.sh
+
+      - name: Verify executable permissions
+        run: test -x scripts/opencode-bridge.sh
+
+      - name: Verify wrapper help output
+        run: ./scripts/opencode-bridge.sh --help
+
+      - name: Verify SKILL.md YAML frontmatter
+        run: |
+          head -n 10 SKILL.md | grep -q "^name: opencode-bridge$"
+          head -n 10 SKILL.md | grep -q "^description:"
